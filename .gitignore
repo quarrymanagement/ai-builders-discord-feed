@@ -1,0 +1,5 @@
+.webhook_url
+raw/
+dry-run*.txt
+__pycache__/
+*.pyc
