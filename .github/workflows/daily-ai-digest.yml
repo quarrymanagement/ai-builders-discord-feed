@@ -50,5 +50,6 @@ jobs:
             echo "state.json unchanged"
           else
             git commit -m "Update digest state"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi

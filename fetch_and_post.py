@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -159,7 +160,7 @@ FEEDS = [
 
 GROUP_TITLES = {
     "models": "Models & Grok Updates",
-    "builders": "Builder Tools & AI Assistant Releases",
+    "builders": "Builder Tools & Agentic Releases",
     "reads": "Power-User Tricks & Reads",
     "community": "Community Tricks & Workflows from Reddit",
 }
@@ -692,13 +693,13 @@ def collect_reddit(now: datetime, collected: list[dict], warnings: list[str], sh
             if reason:
                 dropped[reason] = dropped.get(reason, 0) + 1
                 if show_filter:
-                    print(f"    drop [{reason}] {name}: {item['title'][:100]}")
+                    print(f"    drop [{reason}] {name}: {strip_dashes(item['title'][:100])}")
                 continue
             item["score"] = score_reddit(item, now)
             collected.append(item)
             kept += 1
             if show_filter:
-                print(f"    keep [{item['score']:.1f}] {name} ({item.get('flair') or '-'}): {item['title'][:100]}")
+                print(f"    keep [{item['score']:.1f}] {name} ({item.get('flair') or '-'}): {strip_dashes(item['title'][:100])}")
         drop_note = ", ".join(f"{k}={v}" for k, v in sorted(dropped.items()))
         print(
             f"OK {status} {name} via {url}: parsed {len(parsed)}, kept {kept}"
@@ -1085,14 +1086,10 @@ def select_items(items: list[dict], seen: dict, now: datetime) -> list[dict]:
 
 def md_link(title: str, url: str) -> str:
     title = title.replace("[", "(").replace("]", ")")
-    return f"[{title}]({url})"
-
-
-def format_line(item: dict) -> str:
-    title = strip_dashes(plain_english_title(item["title"]))
-    summary = plain_summary(item)
-    helps = business_takeaway(item)
-    return f"• {md_link(title, item['url'])}\n{summary}\n**How this helps a business:** {helps}"
+    # Angle brackets around the URL stop Discord from turning it into a preview card.
+    url = (url or "").strip().replace("\\", "%5C").replace(" ", "%20")
+    url = url.replace("<", "%3C").replace(">", "%3E")
+    return f"[{title}](<{url}>)"
 
 
 def plain_english_title(title: str) -> str:
@@ -1101,47 +1098,96 @@ def plain_english_title(title: str) -> str:
     return shorten(title, 150)
 
 
-def embed_chars(embed: dict) -> int:
-    return len(embed.get("title", "")) + len(embed.get("description", "")) + len(embed.get("footer", {}).get("text", ""))
+CHUNK_LIMIT = 1900  # Discord allows 2,000 characters per message; leave a margin.
+SUPPRESS_EMBEDS = 4  # Discord message flag that hides link preview cards.
 
 
-def build_payload(chosen: list[dict], now: datetime) -> dict:
-    stamp = now.astimezone(timezone(timedelta(hours=-8))).strftime("%b %-d, %Y")
-    embeds = []
+def format_item(item: dict) -> str:
+    title = strip_dashes(plain_english_title(item["title"]))
+    summary = plain_summary(item)
+    helps = business_takeaway(item)
+    return f"{md_link(title, item['url'])}\n{summary}\n**How this helps a business:** {helps}"
+
+
+def build_chunks(chosen: list[dict], now: datetime) -> list[str]:
+    """Build plain Markdown message chunks, each at most CHUNK_LIMIT characters.
+
+    An item (link, summary, business line) is never split across two messages.
+    A section header always stays in the same message as its first item.
+    """
+    stamp = now.astimezone(timezone(timedelta(hours=-6))).strftime("%b %-d, %Y")
+    header = f"**AI & Grok daily digest: {stamp}**\nTop new items from the last 48 hours."
+
+    # Each unit is an indivisible block of text.
+    units: list[tuple[str, str]] = []  # (block text, section header it belongs to)
     for group in GROUP_ORDER:
-        lines = [format_line(item) for item in chosen if item["group"] == group]
-        if not lines:
+        group_items = [item for item in chosen if item["group"] == group]
+        if not group_items:
             continue
-        description = "\n\n".join(lines)
-        if len(description) > 4000:
-            description = description[:3990].rstrip() + "..."
-        embeds.append(
+        section = f"**{GROUP_TITLES[group]}**"
+        for index, item in enumerate(group_items):
+            block = format_item(item)
+            if index == 0:
+                block = f"{section}\n{block}"
+            units.append((block, section))
+
+    chunks: list[str] = []
+    current = header
+    for unit, section in units:
+        candidate = f"{current}\n\n{unit}" if current else unit
+        if len(candidate) <= CHUNK_LIMIT:
+            current = candidate
+            continue
+        if current:
+            chunks.append(current)
+        # A section that continues in a new message repeats its header, unless the
+        # unit already starts with it (first item of the section).
+        if unit.startswith(section + "\n"):
+            current = unit
+        else:
+            current = f"{section} (continued)\n{unit}"
+        if len(current) > CHUNK_LIMIT:
+            # Extremely long single item: trim its summary, never split it across messages.
+            current = shorten(current, CHUNK_LIMIT)
+    if current:
+        chunks.append(current)
+    return [strip_dashes(chunk) for chunk in chunks]
+
+
+def build_payloads(chosen: list[dict], now: datetime) -> list[dict]:
+    payloads = []
+    for chunk in build_chunks(chosen, now):
+        payloads.append(
             {
-                "title": GROUP_TITLES[group],
-                "description": description,
-                "color": GROUP_COLORS[group],
+                "username": "AI Builders Updates",
+                "allowed_mentions": {"parse": []},
+                "content": chunk,
+                "flags": SUPPRESS_EMBEDS,
             }
         )
-    # Discord caps all embeds in one message at 6000 characters.
-    while sum(embed_chars(e) for e in embeds) > 5800:
-        longest = max(embeds, key=lambda e: len(e["description"]))
-        parts = longest["description"].rsplit("\n\n", 1)
-        if len(parts) < 2:
-            break
-        longest["description"] = parts[0]
-    content = f"**AI & Grok daily digest: {stamp}**\nTop new items from the last 48 hours."
-    if len(content) > DISCORD_CONTENT_LIMIT:
-        content = content[:DISCORD_CONTENT_LIMIT]
-    payload = {
-        "username": "AI Builders Updates",
-        "allowed_mentions": {"parse": []},
-        "content": content,
-        "embeds": embeds,
-    }
-    return sanitize_payload(payload)
+    return sanitize_payload(payloads)
 
 
-def post_discord(payload: dict) -> None:
+def verify_payloads(payloads: list[dict]) -> list[str]:
+    problems = []
+    for index, payload in enumerate(payloads, 1):
+        if "embeds" in payload:
+            problems.append(f"chunk {index}: has an embeds key")
+        if payload.get("flags") != SUPPRESS_EMBEDS:
+            problems.append(f"chunk {index}: flags is not 4")
+        content = payload.get("content", "")
+        if len(content) > CHUNK_LIMIT:
+            problems.append(f"chunk {index}: {len(content)} characters, over {CHUNK_LIMIT}")
+        if "\u2014" in content or "\u2013" in content:
+            problems.append(f"chunk {index}: contains an em-dash or en-dash")
+        for match in re.finditer(r"\]\((.)", content):
+            if match.group(1) != "<":
+                problems.append(f"chunk {index}: a link URL is not wrapped in <...>")
+                break
+    return problems
+
+
+def post_discord(payload: dict) -> int:
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if not webhook:
         raise SystemExit("DISCORD_WEBHOOK_URL is not set")
@@ -1156,10 +1202,19 @@ def post_discord(payload: dict) -> None:
         with urllib.request.urlopen(req, timeout=30) as resp:
             if resp.status not in (200, 204):
                 raise SystemExit(f"Discord webhook returned HTTP {resp.status}")
-            print(f"Posted to Discord: HTTP {resp.status}")
+            return resp.status
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", "replace")[:300]
         raise SystemExit(f"Discord webhook failed: HTTP {exc.code} {detail}") from exc
+
+
+def post_chunks(payloads: list[dict]) -> None:
+    total = len(payloads)
+    for index, payload in enumerate(payloads, 1):
+        if index > 1:
+            time.sleep(0.5)  # keep chunks in order on Discord
+        status = post_discord(payload)
+        print(f"Posted chunk {index}/{total} to Discord: HTTP {status} ({len(payload['content'])} chars, flags={payload.get('flags')}, embeds={'embeds' in payload})")
 
 
 def mark_seen(state: dict, items: list[dict], now: datetime) -> None:
@@ -1225,20 +1280,37 @@ def main() -> int:
     print(f"Selected {len(chosen)} new items (seen keys: {len(seen)}).")
     for item in chosen:
         when = item["published"].isoformat() if item.get("published") else "unknown"
-        print(f"  {item['score']:.1f} | {item['source']} | {when} | {item['title']}")
+        print(f"  {item['score']:.1f} | {item['source']} | {when} | {strip_dashes(item['title'])}")
 
     if not chosen:
         print("No new items to post.")
         return 1 if errors else 0
 
-    payload = build_payload(chosen, now)
-    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    payloads = build_payloads(chosen, now)
+    print(f"Digest: {len(chosen)} items in {len(payloads)} message chunk(s), plain Markdown content.")
+    for index, payload in enumerate(payloads, 1):
+        print(f"\n===== Chunk {index}/{len(payloads)}: {len(payload['content'])} characters =====")
+        print(payload["content"])
+        print(f"----- Payload {index} (content shown above) -----")
+        meta = {k: v for k, v in payload.items() if k != "content"}
+        print(json.dumps(meta, indent=2, ensure_ascii=False))
+    problems = verify_payloads(payloads)
+    if problems:
+        print("Payload checks FAILED:")
+        for problem in problems:
+            print(" -", problem)
+        return 1
+    print(
+        f"Payload checks passed: {len(payloads)} chunk(s), all <= {CHUNK_LIMIT} chars, "
+        "no embeds key, flags 4, links wrapped in <...>, zero em-dashes or en-dashes."
+    )
 
     if args.dry_run:
         print("Dry run: nothing posted, state unchanged.")
         return 1 if errors else 0
 
-    post_discord(payload)
+    post_chunks(payloads)
+    print(f"Posted {len(chosen)} items in {len(payloads)} chunk(s) to Discord.")
     mark_seen(state, chosen, now)
     save_state(state)
     print("Updated state.json.")
