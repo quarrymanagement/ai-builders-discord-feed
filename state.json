@@ -25,6 +25,11 @@
       "source": "Grok Bot changelog",
       "title": "Grok Bot ios 1.31.0: Apple Watch app and Similar products"
     },
+    "https://de-claude.net": {
+      "seen_at": "2026-12-28T21:59:54.748001+00:00",
+      "source": "Hacker News AI",
+      "title": "Time to DeClaude"
+    },
     "https://deepmind.google/blog/accelerating-antimicrobial-discovery": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Google DeepMind blog",
@@ -524,6 +529,11 @@
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Google DeepMind blog",
       "title": "We\u2019re launching the Google DeepMind Accelerator program in Asia Pacific to tackle environmental risks"
+    },
+    "https://fastapi.tiangolo.com/tutorial/mcp": {
+      "seen_at": "2026-12-28T21:59:54.748001+00:00",
+      "source": "Hacker News AI",
+      "title": "FastAPI now supports MCP (powered by FastMCP)"
     },
     "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
@@ -9340,6 +9350,16 @@
       "source": "r/PromptEngineering",
       "title": "Number every item and stop at 20: a checkpoint loop that keeps a model from skipping rows in a long list"
     },
+    "reddit:1yvlu23": {
+      "seen_at": "2026-12-28T21:59:54.748001+00:00",
+      "source": "r/ClaudeAI",
+      "title": "Update: I can't code. My Claude-built new tab is now free and has baby seals"
+    },
+    "reddit:1yvmcpx": {
+      "seen_at": "2026-12-28T21:59:54.748001+00:00",
+      "source": "r/LocalLLaMA",
+      "title": "Remember Gloss? My open-source, local-first alternative to NotebookLM has come a long way."
+    },
     "reddit:1yvmm9q": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "r/PromptEngineering",
@@ -9379,7 +9399,17 @@
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "r/PromptEngineering",
       "title": "The 5-line contract I put before every AI job now (objective, context, hard edges, pass/fail, approval)"
+    },
+    "reddit:1yvu8zh": {
+      "seen_at": "2026-12-28T21:59:54.748001+00:00",
+      "source": "r/PromptEngineering",
+      "title": "Tool share: letting prompted AI workflows edit real workspace designs via MCP (interactive guide)"
+    },
+    "reddit:1yvveuy": {
+      "seen_at": "2026-12-28T21:59:54.748001+00:00",
+      "source": "r/n8n",
+      "title": "I built a free 8-node n8n workflow to audit B2B lead domains (Email, SPF/DKIM/DMARC, RDAP, Tech Stack) -> Slack \u2014 plus data from auditing 100 SaaS domains"
     }
   },
-  "updated_at": "2026-12-28T17:15:54.801434+00:00"
+  "updated_at": "2026-12-28T22:00:14.340749+00:00"
 }
