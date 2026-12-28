@@ -2,8 +2,8 @@ name: Daily AI digest
 
 on:
   schedule:
-    # 18:00 UTC is 12:00 PM CST / America/Chicago. After DST starts in March, this fires at 1:00 PM CDT.
-    - cron: "0 18 * * *"
+    # 18:07 UTC is 12:07 PM CST / America/Chicago (offset off :00 so GitHub Actions does not drop top-of-the-hour runs). After DST starts in March, this fires at 1:07 PM CDT.
+    - cron: "7 18 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
