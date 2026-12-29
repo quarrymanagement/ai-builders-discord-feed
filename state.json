@@ -585,6 +585,11 @@
       "source": "OpenCode releases",
       "title": "v2.6.7"
     },
+    "https://github.com/anomalyco/opencode/releases/tag/v2.7.0": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "OpenCode releases",
+      "title": "v2.7.0"
+    },
     "https://github.com/anthropics/claude-code/releases/tag/v2.1.349": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Claude Code releases",
@@ -659,6 +664,16 @@
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Qwen Code releases",
       "title": "Qwen Code Release v0.33.1"
+    },
+    "https://github.com/qwenlm/qwen-code/releases/tag/v0.34.0": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "Qwen Code releases",
+      "title": "Qwen Code Release v0.34.0"
+    },
+    "https://github.com/qwenlm/qwen-code/releases/tag/v0.34.1-preview.0": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "Qwen Code releases",
+      "title": "Qwen Code Release v0.34.1-preview.0"
     },
     "https://huggingface.co/blog/3d-lora-finetuning": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
@@ -1175,6 +1190,11 @@
       "source": "Latent Space",
       "title": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy"
     },
+    "https://latent.space/p/ainews-declaude": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "Latent Space",
+      "title": "[AINews] #DeClaude \u2014 Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion"
+    },
     "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Latent Space",
@@ -1204,6 +1224,11 @@
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Latent Space",
       "title": "Dark Factories Are Total Bullshit \u2014 Atlassian CEO Mike Cannon-Brookes"
+    },
+    "https://latent.space/p/dailygram": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "Latent Space",
+      "title": "The Future of Computing Is a Conversation \u2014 Kwindla Hultman Kramer, Deepgram"
     },
     "https://latent.space/p/databricks-unity-ontology": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
@@ -8705,6 +8730,11 @@
       "source": "OpenAI News",
       "title": "How ChatGPT adoption broadened in early 2026"
     },
+    "https://osano.ai/words/anthropic-is-evil": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "Hacker News AI",
+      "title": "Why Anthropic is a bad company"
+    },
     "https://simonwillison.net/2026/dec/17/fits-in-grand-canyon": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Simon Willison",
@@ -9409,7 +9439,27 @@
       "seen_at": "2026-12-28T21:59:54.748001+00:00",
       "source": "r/n8n",
       "title": "I built a free 8-node n8n workflow to audit B2B lead domains (Email, SPF/DKIM/DMARC, RDAP, Tech Stack) -> Slack \u2014 plus data from auditing 100 SaaS domains"
+    },
+    "reddit:1ywik73": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "r/LocalLLaMA",
+      "title": "MiniCPM-o 5.5 just dropped \u2014 35B-A3B full-duplex multimodal model"
+    },
+    "reddit:1ywjgk9": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "r/n8n",
+      "title": "Free n8n workflow: Inbound Lead Qualifier \u2014 webhook \u2192 Claude Messages API \u2192 0\u2013100 score + draft reply (built-in nodes only)"
+    },
+    "reddit:1ywnzx7": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "r/PromptEngineering",
+      "title": "The 5-line brief I use before any AI task (complete template, free to use)"
+    },
+    "reddit:1ywodz4": {
+      "seen_at": "2026-12-29T23:25:32.877056+00:00",
+      "source": "r/ClaudeAI",
+      "title": "I built a full gallery and London street as an art portfolio for my mum's website with Claude, in under a week"
     }
   },
-  "updated_at": "2026-12-28T22:00:14.340749+00:00"
+  "updated_at": "2026-12-29T23:25:49.129472+00:00"
 }
