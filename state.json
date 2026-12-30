@@ -540,6 +540,11 @@
       "source": "OpenCode releases",
       "title": "opencode-native 0.1.0-preview.10"
     },
+    "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "OpenCode releases",
+      "title": "opencode-native 0.1.0-preview.11"
+    },
     "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "OpenCode releases",
@@ -674,6 +679,16 @@
       "seen_at": "2026-12-29T23:25:32.877056+00:00",
       "source": "Qwen Code releases",
       "title": "Qwen Code Release v0.34.1-preview.0"
+    },
+    "https://github.com/qwenlm/qwen-code/releases/tag/v0.35.0": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "Qwen Code releases",
+      "title": "Qwen Code Release v0.35.0"
+    },
+    "https://github.com/xraymemory/shrooms.md": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "Hacker News AI",
+      "title": "Shrooms.md \u2013 recreational drugs for your agent"
     },
     "https://huggingface.co/blog/3d-lora-finetuning": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
@@ -1195,6 +1210,11 @@
       "source": "Latent Space",
       "title": "[AINews] #DeClaude \u2014 Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion"
     },
+    "https://latent.space/p/ainews-gemini-4-breach": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "Latent Space",
+      "title": "[AINews] AI Engineer Europe: the Major Themes of 2027"
+    },
     "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Latent Space",
@@ -1254,6 +1274,11 @@
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Latent Space",
       "title": "How Harbor Became the Standard for AI Agent Evals \u2014 Alex Shaw, Manifest"
+    },
+    "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "Latent Space",
+      "title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure"
     },
     "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
@@ -9225,6 +9250,11 @@
       "source": "Hacker News AI",
       "title": "Intel GPU D270: Software Ready for Evolving AI Models"
     },
+    "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "Hacker News AI",
+      "title": "SpaceX used Anthropic AI to train Grok"
+    },
     "reddit:1yuxj1e": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "r/PromptEngineering",
@@ -9459,7 +9489,27 @@
       "seen_at": "2026-12-29T23:25:32.877056+00:00",
       "source": "r/ClaudeAI",
       "title": "I built a full gallery and London street as an art portfolio for my mum's website with Claude, in under a week"
+    },
+    "reddit:1yxa4en": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "r/n8n",
+      "title": "Open-sourced 3 production-hardened n8n AI workflow templates (202 ack, 429 retries, JSON schema repair, PII redaction & DLQ)"
+    },
+    "reddit:1yxdkvm": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "r/ClaudeAI",
+      "title": "I just built the harness for vibe-hardware: Kelvin Agent Mode. Describe it and your Claude gives you the product"
+    },
+    "reddit:1yxlof9": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "r/PromptEngineering",
+      "title": "The prompt I use to make coding agents end every reply with one useful TL;DR line"
+    },
+    "reddit:1yxm47i": {
+      "seen_at": "2026-12-30T23:46:51.127964+00:00",
+      "source": "r/LocalLLaMA",
+      "title": "Release: Hy4.1-flash Basalt v0.12.0 update (220B MoE + Vision + 1M ctx) running at 26.6\u201334.7 tok/s at Q8_0 on a single 16 GB RTX 5070 Ti (Uncensored & Base)"
     }
   },
-  "updated_at": "2026-12-29T23:25:49.129472+00:00"
+  "updated_at": "2026-12-30T23:47:07.239572+00:00"
 }
