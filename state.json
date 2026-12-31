@@ -645,6 +645,11 @@
       "source": "Claude Code releases",
       "title": "Claude Code v2.1.358"
     },
+    "https://github.com/davidbellamy/claude-sift-beacon-evidence": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "Hacker News AI",
+      "title": "Claude Sift Beacon Evidence"
+    },
     "https://github.com/nousresearch/hermes-agent/releases/tag/v1.1.1": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Hermes Agent releases",
@@ -684,6 +689,11 @@
       "seen_at": "2026-12-30T23:46:51.127964+00:00",
       "source": "Qwen Code releases",
       "title": "Qwen Code Release v0.35.0"
+    },
+    "https://github.com/qwenlm/qwen-code/releases/tag/v0.35.1": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "Qwen Code releases",
+      "title": "Qwen Code Release v0.35.1"
     },
     "https://github.com/xraymemory/shrooms.md": {
       "seen_at": "2026-12-30T23:46:51.127964+00:00",
@@ -1190,10 +1200,20 @@
       "source": "Hugging Face Blog",
       "title": "Introducing @huggingface/kernels: 200+ WebGPU Kernels for Local AI"
     },
+    "https://latent.space/p/2026-recap": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "Latent Space",
+      "title": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)"
+    },
     "https://latent.space/p/ainews-agent-oversight": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Latent Space",
       "title": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines"
+    },
+    "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "Latent Space",
+      "title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open"
     },
     "https://latent.space/p/ainews-claude-conjectures": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
@@ -8840,6 +8860,11 @@
       "source": "Simon Willison",
       "title": "You Can't Force People to Fix Things: An Interview with Colin Percival"
     },
+    "https://spacexsi.com/news/grok-5": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "Hacker News AI",
+      "title": "Grok 5"
+    },
     "https://status.claude.com/incidents/0x1yvzkfmmxj": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Claude status",
@@ -8864,6 +8889,11 @@
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Claude status",
       "title": "Claude for Microsoft 365 add-in missing for some users"
+    },
+    "https://status.claude.com/incidents/69zc2j27fhhf": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "Claude status",
+      "title": "Some purchases in the Claude iOS app failed or were delayed"
     },
     "https://status.claude.com/incidents/9hy5kp9hjyd2": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
@@ -9509,7 +9539,27 @@
       "seen_at": "2026-12-30T23:46:51.127964+00:00",
       "source": "r/LocalLLaMA",
       "title": "Release: Hy4.1-flash Basalt v0.12.0 update (220B MoE + Vision + 1M ctx) running at 26.6\u201334.7 tok/s at Q8_0 on a single 16 GB RTX 5070 Ti (Uncensored & Base)"
+    },
+    "reddit:1yxzezk": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "r/LocalLLaMA",
+      "title": "Cai Zefan, the Chinese researcher who claimed to have completely solved the KV Cache challenge, has officially open-sourced LastKV"
+    },
+    "reddit:1yy8oae": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "r/PromptEngineering",
+      "title": "I built a video factory with Claude that got 1.4M views from my last 36 Instagram Reels. Here\u2019s the full build of the agent that finds my video ideas"
+    },
+    "reddit:1yycw2g": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "r/n8n",
+      "title": "I built 100 free n8n workflow templates (core nodes only) and put them all on GitHub"
+    },
+    "reddit:1yydqah": {
+      "seen_at": "2026-12-31T23:25:37.609077+00:00",
+      "source": "r/ClaudeAI",
+      "title": "I designed a mechanical phone holder by talking to Claude. It took 3 prototypes, and here's what it got right and wrong"
     }
   },
-  "updated_at": "2026-12-30T23:47:07.239572+00:00"
+  "updated_at": "2026-12-31T23:25:58.696855+00:00"
 }
