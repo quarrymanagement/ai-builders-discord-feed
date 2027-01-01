@@ -545,6 +545,11 @@
       "source": "OpenCode releases",
       "title": "opencode-native 0.1.0-preview.11"
     },
+    "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "OpenCode releases",
+      "title": "opencode-native 0.1.0-preview.12"
+    },
     "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "OpenCode releases",
@@ -660,6 +665,11 @@
       "source": "Hermes Agent releases",
       "title": "Hermes Agent v1.1.2"
     },
+    "https://github.com/nousresearch/hermes-agent/releases/tag/v1.1.3": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "Hermes Agent releases",
+      "title": "Hermes Agent v1.1.3"
+    },
     "https://github.com/openai/codex/releases/tag/rust-v0.180.0": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Codex releases",
@@ -694,6 +704,11 @@
       "seen_at": "2026-12-31T23:25:37.609077+00:00",
       "source": "Qwen Code releases",
       "title": "Qwen Code Release v0.35.1"
+    },
+    "https://github.com/qwenlm/qwen-code/releases/tag/v0.36.0": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "Qwen Code releases",
+      "title": "Qwen Code Release v0.36.0"
     },
     "https://github.com/xraymemory/shrooms.md": {
       "seen_at": "2026-12-30T23:46:51.127964+00:00",
@@ -1244,6 +1259,11 @@
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Latent Space",
       "title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod"
+    },
+    "https://latent.space/p/ainews-grok-5": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "Latent Space",
+      "title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research"
     },
     "https://latent.space/p/ainews-openhands-micro1": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
@@ -8860,6 +8880,11 @@
       "source": "Simon Willison",
       "title": "You Can't Force People to Fix Things: An Interview with Colin Percival"
     },
+    "https://simonwillison.net/2026/dec/31/grok-5-river-1": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "Simon Willison",
+      "title": "Grok 5 and River-1-Base"
+    },
     "https://spacexsi.com/news/grok-5": {
       "seen_at": "2026-12-31T23:25:37.609077+00:00",
       "source": "Hacker News AI",
@@ -8959,6 +8984,11 @@
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
       "source": "Claude status",
       "title": "Some Claude Code on the web and Claude Cowork sessions unresponsive"
+    },
+    "https://twitter.com/senerman/status/2138786177440219534": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "Hacker News AI",
+      "title": "SpaceX takes ownership of all inputs to Grok"
     },
     "https://vercel.com/blog/ai-sdk-7-1": {
       "seen_at": "2026-12-28T17:15:39.788737+00:00",
@@ -9559,7 +9589,27 @@
       "seen_at": "2026-12-31T23:25:37.609077+00:00",
       "source": "r/ClaudeAI",
       "title": "I designed a mechanical phone holder by talking to Claude. It took 3 prototypes, and here's what it got right and wrong"
+    },
+    "reddit:1yyjxmt": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "r/LocalLLaMA",
+      "title": "PewDiePie releases Ajax-9B on Hugging Face"
+    },
+    "reddit:1yz0odh": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "r/ClaudeAI",
+      "title": "I built a browser fireworks simulator that times its bursts to your music"
+    },
+    "reddit:1yz2wja": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "r/n8n",
+      "title": "Minimal local AI web chat workflow in n8n using Ollama (Gemma 3 4B) + Window Memory"
+    },
+    "reddit:1yz6ui3": {
+      "seen_at": "2027-01-01T23:28:03.152662+00:00",
+      "source": "r/PromptEngineering",
+      "title": "Allgemeine benutzerdefinierte Anweisungen f\u00fcr Chat Gpt"
     }
   },
-  "updated_at": "2026-12-31T23:25:58.696855+00:00"
+  "updated_at": "2027-01-01T23:28:21.959195+00:00"
 }
